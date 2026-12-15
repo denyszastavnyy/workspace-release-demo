@@ -9,7 +9,7 @@ class EmailOrUsernameModelBackend(ModelBackend):
         if username is None:
             username = kwargs.get(User.USERNAME_FIELD)
         try:
-            user = User.objects.get(Q(username__iexact=username) | Q(email__iexact=username))
+            user = User.objects.get(Q(username__iexact=username.strip()) | Q(email__iexact=username.strip()))
         except User.DoesNotExist:
             return None
 
